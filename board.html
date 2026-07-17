@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Board — CampusFix</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-row">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">CF</div>
+      <div>
+        <span class="brand-name">Student Issue Reporting System For Campus</span>
+        <span class="brand-sub">Facilities &amp; Issue Desk</span>
+      </div>
+    </a>
+    <nav class="tab-nav">
+      <a href="index.html">Overview</a>
+      <a href="report.html">01 · Report</a>
+      <a href="board.html" class="active">02 · Community Board</a>
+      <a href="admin.html">03 · Admin Desk</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" style="padding-bottom:10px;">
+    <span class="eyebrow">Phase 02</span>
+    <h1>Every ticket, in the open.</h1>
+    <p class="lede">See what's been reported across campus, upvote what affects you too, and watch the status stamps move from open to resolved.</p>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="stats-row" id="statsRow"></div>
+
+    <div class="board-toolbar">
+      <input type="text" class="search" id="searchInput" placeholder="Search reports…">
+      <select id="statusFilter">
+        <option value="all">All statuses</option>
+        <option value="open">Open</option>
+        <option value="in-progress">In progress</option>
+        <option value="resolved">Resolved</option>
+      </select>
+      <select id="categoryFilter">
+        <option value="all">All categories</option>
+      </select>
+      <select id="sortBy">
+        <option value="newest">Newest first</option>
+        <option value="votes">Most upvoted</option>
+        <option value="priority">Highest priority</option>
+      </select>
+    </div>
+
+    <div class="ticket-grid" id="ticketGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <span class="eyebrow">No matches</span>
+      <h3>Nothing fits those filters.</h3>
+      <p>Try clearing the search or picking a different status.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Student Issue Reporting System For Campus — a student project. Data is stored locally in your browser.</p>
+    <p>Made for campus, by students.</p>
+  </div>
+</footer>
+
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>

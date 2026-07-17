@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Desk — Student Issue Reporting System For Campus</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-row">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">CF</div>
+      <div>
+        <span class="brand-name">Student Issue Reporting System For Campus</span>
+        <span class="brand-sub">Facilities &amp; Issue Desk</span>
+      </div>
+    </a>
+    <nav class="tab-nav">
+      <a href="index.html">Overview</a>
+      <a href="report.html">01 · Report</a>
+      <a href="board.html">02 · Community Board</a>
+      <a href="admin.html" class="active">03 · Admin Desk</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="gate" id="gate">
+    <span class="eyebrow">Phase 03 · Staff only</span>
+    <h1 style="font-size:1.7rem;margin:10px 0 22px;">Sign in to the Admin Desk</h1>
+    <div class="form-card">
+      <div class="field full">
+        <label for="passcode">Facilities passcode</label>
+        <input type="password" id="passcode" placeholder="Enter passcode">
+      </div>
+      <button class="btn block" id="loginBtn">Enter admin desk →</button>
+      <p class="privacy-note" style="margin-top:14px;">Demo passcode: <strong>campus123</strong>. This is a client-side demo lock, not real authentication — see the README before deploying.</p>
+    </div>
+  </div>
+
+  <div class="admin-shell" id="adminShell">
+    <section class="hero" style="padding-bottom:10px;">
+      <span class="eyebrow">Phase 03</span>
+      <h1>The queue.</h1>
+      <p class="lede">Everything reported by students, in one desk. Update status, leave a note for the board, and close out what's fixed.</p>
+    </section>
+
+    <section class="section" style="padding-top:10px;">
+      <div class="stats-row" id="statsRow"></div>
+
+      <div class="admin-toolbar">
+        <div class="board-toolbar" style="margin-bottom:0;">
+          <input type="text" class="search" id="searchInput" placeholder="Search reports…">
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="open">Open</option>
+            <option value="in-progress">In progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+          <select id="categoryFilter"><option value="all">All categories</option></select>
+          <select id="priorityFilter">
+            <option value="all">All priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <button class="btn ghost" id="logoutBtn">Sign out</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Reporter</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Note to board</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="emptyState" style="display:none;margin-top:20px;">
+        <span class="eyebrow">No matches</span>
+        <h3>Nothing in the queue fits those filters.</h3>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Student Issue Reporting System For Campus— a student project. Data is stored locally in your browser.</p>
+    <p>Made for campus, by students.</p>
+  </div>
+</footer>
+
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

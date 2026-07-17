@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report a Problem — Student Issue Reporting System For Campus</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-row">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">CF</div>
+      <div>
+        <span class="brand-name">Student Issue Reporting System For Campus</span>
+        <span class="brand-sub">Facilities &amp; Issue Desk</span>
+      </div>
+    </a>
+    <nav class="tab-nav">
+      <a href="index.html">Overview</a>
+      <a href="report.html" class="active">01 · Report</a>
+      <a href="board.html">02 · Community Board</a>
+      <a href="admin.html">03 · Admin Desk</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" style="padding-bottom:10px;">
+    <span class="eyebrow">Phase 01</span>
+    <h1>Tell us what's broken.</h1>
+    <p class="lede">Give us the essentials — what, where, and how urgent — and we'll open a ticket the whole campus can track.</p>
+  </section>
+
+  <section class="section" style="padding-top:16px;">
+    <form class="form-card" id="reportForm" novalidate>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="title">What's the problem?</label>
+          <input type="text" id="title" placeholder="e.g. Broken tap in Block C washroom" required maxlength="90">
+        </div>
+
+        <div class="field full">
+          <label for="description">Describe it</label>
+          <textarea id="description" placeholder="Add details that help facilities act fast: when you noticed it, how bad it is, anything nearby that's affected." required maxlength="600"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" required></select>
+        </div>
+
+        <div class="field">
+          <label for="location">Location</label>
+          <select id="location" required></select>
+        </div>
+
+        <div class="field full">
+          <label>How urgent is it?</label>
+          <div class="priority-picker" id="priorityPicker">
+            <div class="priority-opt" data-p="low">Low · can wait</div>
+            <div class="priority-opt selected" data-p="medium">Medium · this week</div>
+            <div class="priority-opt" data-p="high">High · needs attention now</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="reporterName">Your name <span class="hint">(optional)</span></label>
+          <input type="text" id="reporterName" placeholder="Leave blank to report anonymously">
+        </div>
+
+        <div class="field">
+          <label for="reporterContact">Contact email <span class="hint">(optional)</span></label>
+          <input type="email" id="reporterContact" placeholder="So we can follow up if needed">
+        </div>
+      </div>
+
+      <div class="form-foot">
+        <p class="privacy-note">Your report is public on the community board (without your contact info). Contact details are only visible to admins.</p>
+        <button type="submit" class="btn">Submit report →</button>
+      </div>
+    </form>
+
+    <div class="success-panel" id="successPanel">
+      <span class="eyebrow">Ticket opened</span>
+      <h2>Thanks — it's on the board.</h2>
+      <div class="ticket-id-display" id="newTicketId">CF-00000</div>
+      <p style="max-width:44ch;margin:0 auto 20px;color:var(--ink-soft);">Track its status any time on the community board, or file another report below.</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a href="board.html" class="btn">View on the board →</a>
+        <button class="btn secondary" id="newReportBtn">File another report</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Student Issue Reporting System For Campus — a student project. Data is stored locally in your browser.</p>
+    <p>Made for campus, by students.</p>
+  </div>
+</footer>
+
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

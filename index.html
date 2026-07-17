@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Issue Reporting System For Campus — Report. Track. Resolve.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-row">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">CF</div>
+      <div>
+        <span class="brand-name">Student Issue Reporting System For Campus</span>
+        <span class="brand-sub">Facilities &amp; Issue Desk</span>
+      </div>
+    </a>
+    <nav class="tab-nav">
+      <a href="index.html" class="active">Overview</a>
+      <a href="report.html">01 · Report</a>
+      <a href="board.html">02 · Community Board</a>
+      <a href="admin.html">03 · Admin Desk</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="eyebrow">Campus Issue Reporting System</span>
+    <h1>The paper trail your campus's problems actually deserve.</h1>
+    <p class="lede">A broken tube light, a dead Wi-Fi router, a wobbly chair — every one of them starts as a ticket, gets a stamp, and ends resolved. Three simple stops: report it, watch it, fix it.</p>
+    <div class="hero-actions">
+      <a href="report.html" class="btn">File a report →</a>
+      <a href="board.html" class="btn secondary">See what's open</a>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">How it moves through the system</span>
+        <h2>Three phases, one ticket</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <span class="step-num">Phase 01</span>
+        <h3>Students report</h3>
+        <p>Anyone on campus can log a problem in under a minute — what's wrong, where it is, and how urgent it feels. No login required.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">Phase 02</span>
+        <h3>Everyone can see it</h3>
+        <p>Every report lands on the public board with a live status stamp, so the whole campus knows what's open, in progress, or already fixed — and can upvote what matters most.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">Phase 03</span>
+        <h3>Admins resolve it</h3>
+        <p>Facilities staff work the queue from a dedicated desk — filter by urgency, update status, leave a note, and close the loop.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="section" id="stats">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Right now on campus</span>
+        <h2>The board at a glance</h2>
+      </div>
+      <a href="board.html" class="btn ghost">Open full board →</a>
+    </div>
+    <div class="stats-row" id="statsRow">
+      <!-- filled by js -->
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Student Issue Reporting System For Campus — a student project. Data is stored locally in your browser.</p>
+    <p>Made for campus, by students.</p>
+  </div>
+</footer>
+
+<script src="js/store.js"></script>
+<script>
+  const list = CampusFix.all();
+  const open = list.filter(i => i.status === "open").length;
+  const progress = list.filter(i => i.status === "in-progress").length;
+  const resolved = list.filter(i => i.status === "resolved").length;
+  document.getElementById("statsRow").innerHTML = `
+    <div class="stat-card"><div class="stat-num">${list.length}</div><div class="stat-label">Total reports</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--stamp-red)">${open}</div><div class="stat-label">Open</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--stamp-amber)">${progress}</div><div class="stat-label">In progress</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--stamp-green)">${resolved}</div><div class="stat-label">Resolved</div></div>
+  `;
+</script>
+</body>
+</html>
