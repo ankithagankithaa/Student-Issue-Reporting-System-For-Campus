@@ -1,4 +1,4 @@
-# CampusFix — Campus Issue Reporting System
+# Student Issue Reporting System For Campus
 
 A 3-phase student issue reporting system, built as a static site (no backend/server needed).
 
@@ -15,7 +15,7 @@ No build step, no server required.
 1. Unzip the folder.
 2. Open `index.html` directly in a browser (double-click it), **or** for the smoothest experience serve it locally:
    ```
-   cd campusfix
+   cd "Folder-name"
    python3 -m http.server 8000
    ```
    then visit `http://localhost:8000`.
